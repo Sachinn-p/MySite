@@ -3,7 +3,7 @@ import { getLinkProps } from '../../utils/linkProps';
 
 function Footer() {
   return (
-    <footer id="footer" className="reveal">
+    <footer id="footer">
       <div className="footer-inner">
         <div>
           &copy; 2026 {siteMeta.name}. {siteMeta.motto}

@@ -1,3 +1,12 @@
-Sachinn P
+/* TEAM */
+Name: Sachinn P
+Role: Backend & AI Software Engineer
+Location: Namakkal, Tamil Nadu, India
+Contact: sachinn2413@gmail.com
 LinkedIn: https://www.linkedin.com/in/sachinn-p/
 GitHub: https://github.com/Sachinn-p
+
+/* SITE */
+Last update: 2026/12/19
+Language: English
+Stack: Next.js, React, GSAP, Lenis, Vanta.js

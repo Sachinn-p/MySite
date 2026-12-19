@@ -1,3 +1,5 @@
+'use client';
+
 import { useEffect, useRef } from 'react';
 
 function BackgroundEffects() {
@@ -23,7 +25,7 @@ function BackgroundEffects() {
     const resizeCanvas = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -67,7 +69,7 @@ function BackgroundEffects() {
         const first = particles[index];
 
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(127,239,189,0.55)';
+        ctx.fillStyle = 'rgba(255,159,67,0.55)';
         ctx.arc(first.x, first.y, first.radius, 0, Math.PI * 2);
         ctx.fill();
 

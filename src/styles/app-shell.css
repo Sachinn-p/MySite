@@ -1,8 +1,3 @@
-#root {
-  width: 100%;
-  min-height: 100vh;
-}
-
 .app-shell {
   width: 100%;
   min-height: 100vh;
@@ -15,7 +10,7 @@
   z-index: 100;
   padding: 10px 14px;
   border: 1px solid var(--line-strong);
-  background: rgba(5, 8, 12, 0.95);
+  background: rgba(14, 10, 7, 0.95);
   color: var(--text);
   transform: translateY(-180%);
   transition: transform 180ms ease;
@@ -42,22 +37,18 @@ section {
 
 .panel-shell {
   padding: 1px;
-  background: linear-gradient(135deg, rgba(127, 239, 189, 0.22), rgba(255, 255, 255, 0.06));
+  background: linear-gradient(135deg, rgb(var(--primary-rgb) / 0.22), rgba(255, 255, 255, 0.06));
 }
 
 .panel-surface {
   background: var(--bg-elevated);
 }
 
+/* GSAP (useRevealOnScroll) drives opacity/transform; CSS only holds the hidden start state. */
 .reveal {
   opacity: 0;
-  transform: translateY(36px);
-  transition:
-    opacity 700ms ease,
-    transform 700ms ease;
 }
 
 .reveal.is-visible {
   opacity: 1;
-  transform: translateY(0);
 }

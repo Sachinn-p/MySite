@@ -1,3 +1,5 @@
+'use client';
+
 import { useRef } from 'react';
 import ContentSection from '../common/ContentSection';
 import { terminalLines, terminalSection } from '../../content/siteContent';

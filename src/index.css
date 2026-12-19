@@ -1,22 +1,19 @@
-html {
-  scroll-behavior: smooth;
-}
-
+/* Lenis (useSmoothScroll) owns smooth scrolling; no CSS scroll-behavior. */
 body {
   margin: 0;
   min-height: 100vh;
   width: 100%;
-  font-family: "Space Mono", monospace;
+  font-family: var(--font-sans);
   color: var(--text);
   background:
-    radial-gradient(circle at 20% 20%, rgba(127, 239, 189, 0.08), transparent 26%),
-    radial-gradient(circle at 80% 12%, rgba(255, 107, 107, 0.08), transparent 24%),
-    radial-gradient(circle at 50% 84%, rgba(255, 217, 61, 0.05), transparent 28%),
+    radial-gradient(circle at 20% 20%, rgb(var(--primary-rgb) / 0.09), transparent 26%),
+    radial-gradient(circle at 80% 12%, rgba(255, 94, 87, 0.08), transparent 24%),
+    radial-gradient(circle at 50% 84%, rgba(255, 209, 102, 0.05), transparent 28%),
     radial-gradient(circle, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     var(--bg);
   background-size: auto, auto, auto, var(--grid-size) var(--grid-size), auto;
   background-position: center, center, center, 0 0, center;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;

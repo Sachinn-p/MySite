@@ -4,7 +4,7 @@ export const createMonogramIcon = (label, foreground, background) =>
       <defs>
         <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stop-color="${background}" />
-          <stop offset="100%" stop-color="#050508" />
+          <stop offset="100%" stop-color="#0a0705" />
         </linearGradient>
       </defs>
       <rect width="64" height="64" rx="18" fill="url(#grad)" />
@@ -13,7 +13,7 @@ export const createMonogramIcon = (label, foreground, background) =>
         x="32"
         y="37"
         text-anchor="middle"
-        font-family="Space Mono, monospace"
+        font-family="'JetBrains Mono', monospace"
         font-size="${label.length > 1 ? 18 : 24}"
         font-weight="700"
         fill="${foreground}"

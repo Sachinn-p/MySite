@@ -35,7 +35,7 @@ function useSkillsOrbit(canvasRef, rings) {
         const fallbackSrc = createMonogramIcon(
           getSkillBadgeLabel(item.name),
           ring.color,
-          '#101722',
+          '#17100a',
         );
 
         fallbackImage.src = fallbackSrc;
@@ -65,7 +65,7 @@ function useSkillsOrbit(canvasRef, rings) {
       const bounds = canvas.getBoundingClientRect();
       width = bounds.width || canvas.parentElement?.clientWidth || 720;
       height = bounds.height || 720;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -85,17 +85,17 @@ function useSkillsOrbit(canvasRef, rings) {
         ctx.clearRect(0, 0, width, height);
 
         ctx.beginPath();
-        ctx.fillStyle = 'rgba(127, 239, 189, 0.18)';
+        ctx.fillStyle = 'rgba(255, 159, 67, 0.18)';
         ctx.arc(centerX, centerY, 32 * scale, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.beginPath();
-        ctx.fillStyle = '#7fefbd';
+        ctx.fillStyle = '#ff9f43';
         ctx.arc(centerX, centerY, 18 * scale, 0, Math.PI * 2);
         ctx.fill();
 
-        ctx.fillStyle = '#050508';
-        ctx.font = `${Math.max(12, 16 * scale)}px Space Mono`;
+        ctx.fillStyle = '#0a0705';
+        ctx.font = `${Math.max(12, 16 * scale)}px "JetBrains Mono"`;
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
         ctx.fillText('SP_', centerX, centerY);
@@ -119,7 +119,7 @@ function useSkillsOrbit(canvasRef, rings) {
             const badgeRadius = Math.max(14, 19 * scale);
 
             ctx.beginPath();
-            ctx.fillStyle = 'rgba(9, 12, 17, 0.95)';
+            ctx.fillStyle = 'rgba(18, 13, 9, 0.95)';
             ctx.arc(x, y, badgeRadius, 0, Math.PI * 2);
             ctx.fill();
 
@@ -144,12 +144,12 @@ function useSkillsOrbit(canvasRef, rings) {
                 ctx.drawImage(activeImage, x - iconSize / 2, y - iconSize / 2, iconSize, iconSize);
               } catch (error) {
                 ctx.fillStyle = ring.color;
-                ctx.font = `700 ${Math.max(9, 11.5 * scale)}px Space Mono`;
+                ctx.font = `700 ${Math.max(9, 11.5 * scale)}px "JetBrains Mono"`;
                 ctx.fillText(getSkillBadgeLabel(item.name), x, y + 0.5);
               }
             } else {
               ctx.fillStyle = ring.color;
-              ctx.font = `700 ${Math.max(9, 11.5 * scale)}px Space Mono`;
+              ctx.font = `700 ${Math.max(9, 11.5 * scale)}px "JetBrains Mono"`;
               ctx.fillText(getSkillBadgeLabel(item.name), x, y + 0.5);
             }
           });

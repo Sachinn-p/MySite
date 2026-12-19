@@ -1,7 +1,9 @@
+'use client';
+
 import { useRef } from 'react';
 import ContentSection from '../common/ContentSection';
 import Panel from '../common/Panel';
-import { skillRings, skillsSection } from '../../content/siteContent';
+import { skillCategories, skillRings, skillsSection } from '../../content/siteContent';
 import useSkillsOrbit from '../../hooks/useSkillsOrbit';
 
 function Skills() {
@@ -21,6 +23,19 @@ function Skills() {
           <canvas ref={canvasRef} id="skills-canvas" aria-label="Orbiting skill map" />
         </div>
       </Panel>
+
+      <div className="skill-categories">
+        {skillCategories.map((category) => (
+          <div key={category.label} className="skill-category">
+            <h3>{category.label}</h3>
+            <div className="skill-category-tags">
+              {category.items.map((item) => (
+                <span key={item}>{item}</span>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
     </ContentSection>
   );
 }
