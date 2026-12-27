@@ -69,10 +69,8 @@
     justify-self: start;
   }
 
-  .skills-canvas-wrap,
-  #skills-canvas {
-    min-height: 580px;
-    height: 580px;
+  .skills-stage {
+    height: 540px;
   }
 }
 
@@ -209,13 +207,31 @@
   }
 
   .skills-inner {
-    padding: 14px;
+    padding: 12px;
   }
 
-  .skills-canvas-wrap,
-  #skills-canvas {
-    min-height: 390px;
-    height: 390px;
+  .skills-stage {
+    height: 410px;
+  }
+
+  .skills-hint {
+    display: none;
+  }
+
+  .skills-hud {
+    left: 10px;
+    bottom: 10px;
+    max-width: calc(100% - 20px);
+  }
+
+  .skills-node-badge {
+    width: 44px;
+    height: 44px;
+  }
+
+  .skills-node-tag {
+    font-size: 0.56rem;
+    padding: 1px 5px;
   }
 
   .live-system-card {

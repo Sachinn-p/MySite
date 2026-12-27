@@ -1,0 +1,92 @@
+# 7-Orbit Precision Mechanical Skills Orrery for Sachinn P Portfolio
+# Dedicated separate orbits: Backend, Web, Containers, Cloud, Data, AI, DevOps (26 tools total).
+# Built in Sculta-Pipe (Z-up, meters). Export with --scene so each ring/core exports as a named glTF node.
+
+def rgb(r, g, b) = (r / 255.0, g / 255.0, b / 255.0)
+
+c_obsidian = rgb(22, 16, 12)
+c_bronze   = rgb(156, 116, 74)
+c_titanium = rgb(206, 194, 180)
+c_brass    = rgb(236, 184, 98)
+
+c_r0 = rgb(255, 159, 67)   # #ff9f43 Backend
+c_r1 = rgb(255, 94, 87)    # #ff5e57 Web
+c_r2 = rgb(56, 189, 248)   # #38bdf8 Containers
+c_r3 = rgb(255, 209, 102)  # #ffd166 Cloud
+c_r4 = rgb(52, 211, 153)   # #34d399 Data
+c_r5 = rgb(185, 140, 255)  # #b98cff AI
+c_r6 = rgb(251, 113, 133)  # #fb7185 DevOps
+
+def ring_pts(n, r, z=0, phase=0) = [(r * cos(phase + 2 * pi * i / n), r * sin(phase + 2 * pi * i / n), z) for i in range(n)]
+def pod_body(r_outer, r_inner, h, segs=6) = cyl(r_outer, h, segs=segs) | cut(cyl(r_inner, h + 0.06, segs=segs)) | add(cyl(r_inner + 0.010, h * 0.88, segs=segs))
+
+# ── Central SP Reactor Core ────────────────────────────────────────────────
+core_heart = icosphere(0.38, subdiv=2)
+  | mat("core_heart", color=c_r0, metallic=0.18, roughness=0.22, emissive=(1.0, 0.56, 0.16))
+  | group("orrery/core")
+
+core_cage_eq = torus(0.54, 0.032, segs=44, rings=12) | smooth(45) | mat("core_cage_eq", color=c_bronze, metallic=0.92, roughness=0.22) | group("orrery/core")
+core_cage_m1 = torus(0.58, 0.028, segs=44, rings=12) | rot(90, 0, 0) | smooth(45) | mat("core_cage_m1", color=c_brass, metallic=0.90, roughness=0.20) | group("orrery/core")
+core_cage_m2 = torus(0.58, 0.028, segs=44, rings=12) | rot(0, 90, 0) | smooth(45) | mat("core_cage_m2", color=c_titanium, metallic=0.88, roughness=0.24) | group("orrery/core")
+core_finial_top = cyl(0.080, 0.11, segs=16, z0=0.54) | add(cone(0.075, 0.020, 0.14, segs=16, z0=0.63)) | smooth(35) | mat("core_finial_top", color=c_brass, metallic=0.92, roughness=0.18) | group("orrery/core")
+core_finial_bot = cyl(0.080, 0.11, segs=16, z0=-0.65) | add(cone(0.020, 0.075, 0.14, segs=16, z0=-0.77)) | smooth(35) | mat("core_finial_bot", color=c_brass, metallic=0.92, roughness=0.18) | group("orrery/core")
+
+# ── Counter-Rotating Brass Crown Spur Gear ─────────────────────────────────
+core_gear = gear(24, module=0.066, h=0.075, bore=0.66, z0=-0.0375) | mat("core_gear", color=c_brass, metallic=0.90, roughness=0.22) | group("orrery/gear_ring")
+gear_rim = torus(0.90, 0.024, segs=56, rings=10) | smooth(45) | mat("gear_rim", color=c_bronze, metallic=0.90, roughness=0.26) | group("orrery/gear_ring")
+
+# ── Ring 0: Backend (R=1.55, 5 pods, #ff9f43) ──────────────────────────────
+r0 = 1.55
+ring0_rail = torus(r0, 0.038, segs=64, rings=10) | smooth(45) | mat("ring0_rail", color=c_r0, metallic=0.80, roughness=0.24, emissive=(0.32, 0.16, 0.04)) | group("orrery/ring_0")
+_r0_pts = ring_pts(5, r0, 0, 0.15)
+ring0_pods = inst(pod_body(0.24, 0.18, 0.11, segs=6) | mat("pod_0_mat", color=c_obsidian, metallic=0.78, roughness=0.28), at=_r0_pts, group="orrery/ring_0", name="pod_0")
+ring0_rims = inst(torus(0.21, 0.022, segs=6, rings=8) | move(0, 0, 0.052) | mat("rim_0_mat", color=c_r0, metallic=0.45, roughness=0.20, emissive=(0.72, 0.36, 0.08)), at=_r0_pts, group="orrery/ring_0", name="rim_0")
+
+# ── Ring 1: Web (R=2.40, 5 pods, #ff5e57) ──────────────────────────────────
+r1 = 2.40
+ring1_rail = torus(r1, 0.038, segs=72, rings=10) | smooth(45) | mat("ring1_rail", color=c_r1, metallic=0.78, roughness=0.24, emissive=(0.34, 0.10, 0.08)) | group("orrery/ring_1")
+_r1_pts = ring_pts(5, r1, 0, 0.72)
+ring1_pods = inst(pod_body(0.24, 0.18, 0.11, segs=8) | mat("pod_1_mat", color=c_obsidian, metallic=0.78, roughness=0.28), at=_r1_pts, group="orrery/ring_1", name="pod_1")
+ring1_rims = inst(torus(0.21, 0.022, segs=8, rings=8) | move(0, 0, 0.052) | mat("rim_1_mat", color=c_r1, metallic=0.45, roughness=0.20, emissive=(0.74, 0.22, 0.18)), at=_r1_pts, group="orrery/ring_1", name="rim_1")
+
+# ── Ring 2: Containers (R=3.22, 3 pods, #38bdf8) ───────────────────────────
+r2 = 3.22
+ring2_rail = torus(r2, 0.040, segs=76, rings=10) | smooth(45) | mat("ring2_rail", color=c_r2, metallic=0.78, roughness=0.24, emissive=(0.06, 0.24, 0.38)) | group("orrery/ring_2")
+ring2_ticks = inst(box(0.095, 0.022, 0.032) | mat("tick_2", color=c_titanium, metallic=0.88, roughness=0.26), at=ring_pts(16, r2 + 0.052, 0, pi / 16), rot=[(0, 0, 11.25 + 22.5 * i) for i in range(16)], group="orrery/ring_2", name="r2_tick")
+_r2_pts = ring_pts(3, r2, 0, 0.40)
+ring2_pods = inst(pod_body(0.25, 0.185, 0.11, segs=18) | mat("pod_2_mat", color=c_obsidian, metallic=0.78, roughness=0.28), at=_r2_pts, group="orrery/ring_2", name="pod_2")
+ring2_rims = inst(torus(0.218, 0.022, segs=18, rings=8) | move(0, 0, 0.052) | mat("rim_2_mat", color=c_r2, metallic=0.45, roughness=0.20, emissive=(0.14, 0.56, 0.80)), at=_r2_pts, group="orrery/ring_2", name="rim_2")
+
+# ── Ring 3: Cloud (R=4.00, 2 pods, #ffd166) ────────────────────────────────
+r3 = 4.00
+ring3_rail = torus(r3, 0.040, segs=80, rings=10) | smooth(45) | mat("ring3_rail", color=c_r3, metallic=0.82, roughness=0.24, emissive=(0.34, 0.25, 0.06)) | group("orrery/ring_3")
+_r3_pts = ring_pts(2, r3, 0, 1.05)
+ring3_pods = inst(pod_body(0.25, 0.185, 0.11, segs=20) | mat("pod_3_mat", color=c_obsidian, metallic=0.78, roughness=0.28), at=_r3_pts, group="orrery/ring_3", name="pod_3")
+ring3_rims = inst(torus(0.218, 0.022, segs=20, rings=8) | move(0, 0, 0.052) | mat("rim_3_mat", color=c_r3, metallic=0.45, roughness=0.20, emissive=(0.76, 0.58, 0.16)), at=_r3_pts, group="orrery/ring_3", name="rim_3")
+
+# ── Ring 4: Data (R=4.78, 3 pods, #34d399) ─────────────────────────────────
+r4 = 4.78
+ring4_rail = torus(r4, 0.042, segs=84, rings=10) | smooth(45) | mat("ring4_rail", color=c_r4, metallic=0.78, roughness=0.24, emissive=(0.06, 0.30, 0.20)) | group("orrery/ring_4")
+ring4_inner = torus(r4 - 0.115, 0.018, segs=84, rings=8) | smooth(45) | mat("ring4_inner", color=c_brass, metallic=0.90, roughness=0.24) | group("orrery/ring_4")
+_r4_pts = ring_pts(3, r4, 0, 0.10)
+ring4_pods = inst(pod_body(0.25, 0.185, 0.11, segs=20) | mat("pod_4_mat", color=c_obsidian, metallic=0.78, roughness=0.28), at=_r4_pts, group="orrery/ring_4", name="pod_4")
+ring4_rims = inst(torus(0.218, 0.022, segs=20, rings=8) | move(0, 0, 0.052) | mat("rim_4_mat", color=c_r4, metallic=0.45, roughness=0.20, emissive=(0.12, 0.64, 0.42)), at=_r4_pts, group="orrery/ring_4", name="rim_4")
+
+# ── Ring 5: AI (R=5.56, 3 pods, #b98cff) ───────────────────────────────────
+r5 = 5.56
+ring5_rail = torus(r5, 0.042, segs=88, rings=10) | smooth(45) | mat("ring5_rail", color=c_r5, metallic=0.78, roughness=0.24, emissive=(0.26, 0.16, 0.48)) | group("orrery/ring_5")
+_r5_pts = ring_pts(3, r5, 0, 0.85)
+ring5_pods = inst(pod_body(0.26, 0.19, 0.115, segs=4) | mat("pod_5_mat", color=c_obsidian, metallic=0.78, roughness=0.28), at=_r5_pts, rot=[(0, 0, 45 + 120 * i) for i in range(3)], group="orrery/ring_5", name="pod_5")
+ring5_rims = inst(torus(0.225, 0.022, segs=4, rings=8) | move(0, 0, 0.054) | mat("rim_5_mat", color=c_r5, metallic=0.45, roughness=0.20, emissive=(0.54, 0.34, 0.86)), at=_r5_pts, rot=[(0, 0, 45 + 120 * i) for i in range(3)], group="orrery/ring_5", name="rim_5")
+
+# ── Ring 6: DevOps (R=6.36, 5 pods, #fb7185) ───────────────────────────────
+r6 = 6.36
+ring6_rail = torus(r6, 0.044, segs=92, rings=10) | smooth(45) | mat("ring6_rail", color=c_r6, metallic=0.78, roughness=0.24, emissive=(0.36, 0.12, 0.18)) | group("orrery/ring_6")
+ring6_outer = torus(r6 + 0.125, 0.020, segs=92, rings=8) | smooth(45) | mat("ring6_outer", color=c_titanium, metallic=0.88, roughness=0.26) | group("orrery/ring_6")
+ring6_ticks = inst(box(0.115, 0.024, 0.032) | mat("tick_6", color=c_titanium, metallic=0.88, roughness=0.26), at=ring_pts(20, r6 + 0.062, 0, pi / 20), rot=[(0, 0, 9 + 18 * i) for i in range(20)], group="orrery/ring_6", name="r6_tick")
+_r6_pts = ring_pts(5, r6, 0, 0.25)
+ring6_pods = inst(pod_body(0.26, 0.19, 0.115, segs=8) | mat("pod_6_mat", color=c_obsidian, metallic=0.78, roughness=0.28), at=_r6_pts, group="orrery/ring_6", name="pod_6")
+ring6_rims = inst(torus(0.225, 0.022, segs=8, rings=8) | move(0, 0, 0.054) | mat("rim_6_mat", color=c_r6, metallic=0.45, roughness=0.20, emissive=(0.76, 0.26, 0.34)), at=_r6_pts, group="orrery/ring_6", name="rim_6")
+
+# ── Outer Meridian Armillary Frame (R=7.05) ────────────────────────────────
+outer_frame = torus(7.05, 0.034, segs=96, rings=10) | rot(74, 16, 0) | smooth(45) | mat("outer_frame", color=c_bronze, metallic=0.88, roughness=0.26) | group("orrery/frame")
