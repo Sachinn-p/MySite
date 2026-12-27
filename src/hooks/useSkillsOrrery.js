@@ -58,18 +58,27 @@ function createStudioEnvMap(THREE, renderer) {
   return envTarget;
 }
 
+function getGalleryCols(w) {
+  if (w < 540) return 3;
+  if (w < 820) return 4;
+  if (w < 1160) return 5;
+  return 7;
+}
+
 function getGallerySlot(index, total, cols) {
   const rows = Math.ceil(total / cols);
   const col = index % cols;
   const row = Math.floor(index / cols);
-  const spacingX = cols >= 7 ? 2.02 : cols >= 5 ? 1.82 : 1.62;
-  const spacingY = cols >= 7 ? 1.68 : 1.58;
+  const spacingX = cols >= 7 ? 2.02 : cols >= 5 ? 1.88 : cols >= 4 ? 1.82 : 1.72;
+  const spacingY = cols >= 7 ? 1.68 : cols >= 5 ? 1.64 : cols >= 4 ? 1.62 : 1.72;
   // Center partial bottom row nicely
   const itemsInRow = row === rows - 1 ? total - row * cols : cols;
   const x = (col - (itemsInRow - 1) / 2) * spacingX;
-  const y = ((rows - 1) / 2 - row) * spacingY + 0.34;
-  // Subtle concave amphitheater curve wraps side tools toward the camera
-  const z = -Math.pow(Math.abs(x) * 0.22, 1.8) * 1.1;
+  const yOffset = cols >= 7 ? 0.34 : 0.08;
+  const y = ((rows - 1) / 2 - row) * spacingY + yOffset;
+  // Subtle concave amphitheater curve wraps side tools toward the camera (flatter on narrow screens)
+  const curveScale = cols <= 4 ? 0.08 : 0.22;
+  const z = -Math.pow(Math.abs(x) * curveScale, 1.8) * 1.1;
   return { x, y, z };
 }
 
@@ -220,21 +229,24 @@ function useSkillsOrrery({
 
     const totalTools = rings.reduce((sum, r) => sum + r.items.length, 0);
     const computeDesiredZoom = (w, h, mode) => {
-      const aspect = Math.max(w / Math.max(h, 1), 0.4);
+      const aspect = Math.max(w / Math.max(h, 1), 0.35);
       const fovRad = (camera.fov * Math.PI) / 180;
       const halfTan = Math.tan(fovRad / 2);
 
       if (mode === 'gallery') {
-        const cols = w < 640 ? 3 : w < 1024 ? 5 : 7;
+        const cols = getGalleryCols(w);
         const rows = Math.ceil(totalTools / cols);
-        const halfW = (cols * (cols >= 7 ? 2.02 : cols >= 5 ? 1.82 : 1.62)) / 2 + 1.2;
-        const halfH = (rows * (cols >= 7 ? 1.68 : 1.58)) / 2 + 1.3;
-        return Math.max(halfH / halfTan, halfW / (halfTan * aspect), 14.0);
+        const sx = cols >= 7 ? 2.02 : cols >= 5 ? 1.88 : cols >= 4 ? 1.82 : 1.72;
+        const sy = cols >= 7 ? 1.68 : cols >= 5 ? 1.64 : cols >= 4 ? 1.62 : 1.72;
+        const halfW = (cols * sx) / 2 + (cols <= 3 ? 0.65 : 1.1);
+        const halfH = (rows * sy) / 2 + (cols >= 7 ? 1.25 : 0.85);
+        return Math.max(halfH / halfTan, halfW / (halfTan * aspect), cols <= 3 ? 11.5 : 13.6);
       }
 
-      // Fit the entire R=7.05 7-orbit outer meridian armillary ring cleanly inside any viewport
-      const halfW = 7.7;
-      const halfH = 7.45;
+      // Fit the entire R=7.05 7-orbit outer meridian armillary ring cleanly across desktop, tablet & portrait mobile
+      const isNarrow = w < 640;
+      const halfW = isNarrow ? 7.35 : 7.7;
+      const halfH = isNarrow ? 7.25 : 7.45;
       return Math.max(halfH / halfTan, halfW / (halfTan * aspect), 22.8);
     };
 
@@ -451,7 +463,7 @@ function useSkillsOrrery({
       });
 
       // Position & animate every real 3D tool sculpture in world space (smoothly blending Orrery <-> Gallery!)
-      const cols = w < 640 ? 3 : w < 1024 ? 5 : 7;
+      const cols = getGalleryCols(w);
       const keyFocus = hKey || sKey || '';
 
       toolEntries.forEach(({ key, ringId, pod, mount, baseOrreryScale, index }) => {
@@ -467,8 +479,9 @@ function useSkillsOrrery({
 
         mount.position.lerpVectors(podWorldPos, galleryTargetPos, modeBlend);
 
-        const orreryScale = baseOrreryScale * (isFocused ? 1.75 : isRingMatch ? 1.0 : 0.72);
-        const galleryScale = (cols >= 7 ? 1.48 : cols >= 5 ? 1.38 : 1.3) * (isFocused ? 1.44 : isRingMatch ? 1.0 : 0.72);
+        const mobileOrreryBoost = w < 540 ? 1.18 : w < 820 ? 1.08 : 1.0;
+        const orreryScale = baseOrreryScale * mobileOrreryBoost * (isFocused ? 1.75 : isRingMatch ? 1.0 : 0.72);
+        const galleryScale = (cols >= 7 ? 1.48 : cols >= 5 ? 1.42 : cols >= 4 ? 1.36 : 1.32) * (isFocused ? 1.4 : isRingMatch ? 1.0 : 0.72);
         const targetScale = orreryScale + (galleryScale - orreryScale) * modeBlend;
         mount.scale.setScalar(mount.scale.x + (targetScale - mount.scale.x) * 0.12);
 

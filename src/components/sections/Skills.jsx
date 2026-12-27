@@ -85,6 +85,40 @@ function Skills() {
     stageRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
   };
 
+  const hudContent = inspectedSkill ? (
+    <div
+      className="skills-hud-card"
+      style={{ '--ring-color': inspectedSkill.ring.color }}
+    >
+      <span className="skills-hud-eyebrow">
+        <span className="skills-chip-dot" aria-hidden="true" />
+        {inspectedSkill.ring.label}
+      </span>
+      <strong className="skills-hud-title">{inspectedSkill.item.name}</strong>
+      <p className="skills-hud-copy">{inspectedSkill.item.summary}</p>
+    </div>
+  ) : activeRing ? (
+    <div className="skills-hud-card" style={{ '--ring-color': activeRing.color }}>
+      <span className="skills-hud-eyebrow">
+        <span className="skills-chip-dot" aria-hidden="true" />
+        Layer focused
+      </span>
+      <strong className="skills-hud-title">{activeRing.label}</strong>
+      <p className="skills-hud-copy">{activeRing.note}</p>
+    </div>
+  ) : (
+    <div className="skills-hud-card skills-hud-idle">
+      <span className="skills-hud-eyebrow">
+        {viewMode === 'gallery'
+          ? `3D STUDIO GALLERY · ${flatSkills.length} MODELS`
+          : `SP_ CORE · ${flatSkills.length} SCULPTED TOOLS`}
+      </span>
+      <p className="skills-hud-copy">
+        Python, TypeScript, React, NestJS, Bun, Docker, AWS, Helm, Jenkins, MCP, RAG &amp; more.
+      </p>
+    </div>
+  );
+
   return (
     <ContentSection
       id="skills"
@@ -202,40 +236,12 @@ function Skills() {
           </div>
 
           <div className="skills-hud" aria-live="polite">
-            {inspectedSkill ? (
-              <div
-                className="skills-hud-card"
-                style={{ '--ring-color': inspectedSkill.ring.color }}
-              >
-                <span className="skills-hud-eyebrow">
-                  <span className="skills-chip-dot" aria-hidden="true" />
-                  {inspectedSkill.ring.label}
-                </span>
-                <strong className="skills-hud-title">{inspectedSkill.item.name}</strong>
-                <p className="skills-hud-copy">{inspectedSkill.item.summary}</p>
-              </div>
-            ) : activeRing ? (
-              <div className="skills-hud-card" style={{ '--ring-color': activeRing.color }}>
-                <span className="skills-hud-eyebrow">
-                  <span className="skills-chip-dot" aria-hidden="true" />
-                  Layer focused
-                </span>
-                <strong className="skills-hud-title">{activeRing.label}</strong>
-                <p className="skills-hud-copy">{activeRing.note}</p>
-              </div>
-            ) : (
-              <div className="skills-hud-card skills-hud-idle">
-                <span className="skills-hud-eyebrow">
-                  {viewMode === 'gallery'
-                    ? `3D STUDIO GALLERY · ${flatSkills.length} MODELS`
-                    : `SP_ CORE · ${flatSkills.length} SCULPTED TOOLS`}
-                </span>
-                <p className="skills-hud-copy">
-                  Python, TypeScript, React, NestJS, Bun, Docker, AWS, Helm, Jenkins, MCP, RAG &amp; more.
-                </p>
-              </div>
-            )}
+            {hudContent}
           </div>
+        </div>
+
+        <div className="skills-hud-mobile" aria-live="polite">
+          {hudContent}
         </div>
       </Panel>
 
